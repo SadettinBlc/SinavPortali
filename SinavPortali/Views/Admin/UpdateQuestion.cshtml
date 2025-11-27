@@ -1,0 +1,63 @@
+﻿@model SinavPortali.Models.Question
+
+@{
+    ViewData["Title"] = "Soru Düzenle";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Soru Düzenle</h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+
+                    <input type="hidden" name="Id" value="@Model.Id" />
+
+                    <div class="mb-3">
+                        <label class="fw-bold">Sınav</label>
+                        <select name="ExamId" class="form-select">
+                            @foreach (var item in (List<SinavPortali.Models.Exam>)ViewBag.Sinavlar)
+                            {
+                                if (item.Id == Model.ExamId)
+                                {
+                                    <option value="@item.Id" selected>@item.Title</option>
+                                }
+                                else
+                                {
+                                    <option value="@item.Id">@item.Title</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="fw-bold">Soru Metni</label>
+                        <textarea name="QuestionText" class="form-control" rows="3">@Model.QuestionText</textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-2"><span class="badge bg-light text-dark mb-1">A</span> <input type="text" name="OptionA" value="@Model.OptionA" class="form-control" /></div>
+                        <div class="col-md-6 mb-2"><span class="badge bg-light text-dark mb-1">B</span> <input type="text" name="OptionB" value="@Model.OptionB" class="form-control" /></div>
+                        <div class="col-md-6 mb-2"><span class="badge bg-light text-dark mb-1">C</span> <input type="text" name="OptionC" value="@Model.OptionC" class="form-control" /></div>
+                        <div class="col-md-6 mb-2"><span class="badge bg-light text-dark mb-1">D</span> <input type="text" name="OptionD" value="@Model.OptionD" class="form-control" /></div>
+                    </div>
+
+                    <div class="mb-3 mt-3">
+                        <label class="fw-bold">Doğru Cevap</label>
+                        <select name="CorrectAnswer" class="form-select w-25">
+                            <option value="A" selected="@(Model.CorrectAnswer == "A")">A</option>
+                            <option value="B" selected="@(Model.CorrectAnswer == "B")">B</option>
+                            <option value="C" selected="@(Model.CorrectAnswer == "C")">C</option>
+                            <option value="D" selected="@(Model.CorrectAnswer == "D")">D</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Güncelle</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

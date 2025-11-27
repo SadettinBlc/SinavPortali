@@ -1,0 +1,35 @@
+﻿@model SinavPortali.Models.Category
+
+@{
+    ViewData["Title"] = "Yeni Kategori";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="card shadow-sm col-md-6">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"><i class="fa-solid fa-plus me-2"></i>Yeni Kategori Ekle</h5>
+    </div>
+    <div class="card-body">
+
+        <form method="post">
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Kategori Adı</label>
+                <input type="text" name="Name" class="form-control" required placeholder="Örn: Matematik" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Açıklama</label>
+                <textarea name="Description" class="form-control" rows="3" placeholder="Kategori hakkında kısa bilgi..."></textarea>
+            </div>
+
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-success">
+                    <i class="fa-solid fa-save me-2"></i>Kaydet
+                </button>
+                <a href="/Admin/Categories" class="btn btn-secondary">İptal</a>
+            </div>
+
+        </form>
+    </div>
+</div>

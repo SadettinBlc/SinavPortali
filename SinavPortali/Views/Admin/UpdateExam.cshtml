@@ -1,0 +1,67 @@
+﻿@model SinavPortali.Models.Exam
+
+@{
+    ViewData["Title"] = "Sınav Düzenle";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-warning text-white">
+                <h5 class="mb-0"><i class="fa-solid fa-pen me-2"></i>Sınav Düzenle</h5>
+            </div>
+            <div class="card-body">
+
+                <form method="post">
+
+                    <input type="hidden" name="Id" value="@Model.Id" />
+                    <input type="hidden" name="CreatedDate" value="@Model.CreatedDate" />
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Sınav Başlığı</label>
+                        <input type="text" name="Title" class="form-control" value="@Model.Title" required />
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Süre (Dakika)</label>
+                            <input type="number" name="Duration" class="form-control" value="@Model.Duration" required />
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Ders Seçimi</label>
+                            <select name="CategoryId" class="form-select" required>
+                                <option value="">-- Bir Ders Seçiniz --</option>
+                                @if (ViewBag.Dersler != null)
+                                {
+                                    foreach (var item in (List<SinavPortali.Models.Category>)ViewBag.Dersler)
+                                    {
+                                        // Eğer bu ders, sınavın mevcut dersi ise 'Selected' olsun
+                                        if (item.Id == Model.CategoryId)
+                                        {
+                                            <option value="@item.Id" selected>@item.Name</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@item.Id">@item.Name</option>
+                                        }
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-warning text-white">
+                            <i class="fa-solid fa-check me-2"></i>Güncelle
+                        </button>
+                        <a href="/Admin/Exams" class="btn btn-secondary">İptal</a>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

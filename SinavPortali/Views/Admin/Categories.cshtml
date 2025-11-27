@@ -1,0 +1,52 @@
+﻿@model List<SinavPortali.Models.Category>
+
+@{
+    ViewData["Title"] = "Dersler";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="fa-solid fa-layer-group me-2"></i>Ders Listesi</h5>
+        <a href="/Admin/CreateCategory" class="btn btn-light btn-sm text-primary fw-bold">
+            <i class="fa-solid fa-plus"></i> Yeni Kategori
+        </a>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-hover table-striped mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Ders Adı</th>
+                    <th>Açıklama</th>
+                    <th style="width: 150px;">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="4" class="text-center p-4 text-muted">
+                            Henüz hiç ders eklenmemiş.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Id</td>
+                            <td class="fw-bold">@item.Name</td>
+                            <td>@item.Description</td>
+                            <td>
+                                <a href="/Admin/DeleteCategory/@item.Id" class="btn btn-danger btn-sm" onclick="return confirm('Bu dersi silmek istediğine emin misin?')"><i class="fa-solid fa-trash"></i></a>
+                                <a href="/Admin/UpdateCategory/@item.Id" class="btn btn-warning btn-sm text-white"><i class="fa-solid fa-pen"></i></a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

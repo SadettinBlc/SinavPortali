@@ -1,0 +1,52 @@
+﻿@{
+    ViewData["Title"] = "Yönetim Paneli";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2 class="fw-bold">Yönetim Paneli</h2>
+        <p class="text-muted">Hoş geldiniz! Buradan sınav sistemini yönetebilirsiniz.</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3 shadow-sm h-100">
+            <div class="card-header bg-transparent border-0">Dersler</div>
+            <div class="card-body">
+                <h3 class="card-title"><i class="fa-solid fa-layer-group"></i></h3>
+                <p class="card-text">Dersleri ve kategorileri yönet.</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 text-end">
+                <a href="/Admin/Categories" class="text-white text-decoration-none">Git <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3 shadow-sm h-100">
+            <div class="card-header bg-transparent border-0">Sınavlar</div>
+            <div class="card-body">
+                <h3 class="card-title"><i class="fa-solid fa-pen-to-square"></i></h3>
+                <p class="card-text">Sınav oluştur, düzenle veya sil.</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 text-end">
+                <a href="/Admin/Exams" class="text-white text-decoration-none">Git <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-white bg-warning mb-3 shadow-sm h-100">
+            <div class="card-header bg-transparent border-0">Sorular</div>
+            <div class="card-body">
+                <h3 class="card-title"><i class="fa-solid fa-circle-question"></i></h3>
+                <p class="card-text">Soru bankasına ekleme yap.</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 text-end">
+                <a href="/Admin/Questions" class="text-white text-decoration-none">Git <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</div>

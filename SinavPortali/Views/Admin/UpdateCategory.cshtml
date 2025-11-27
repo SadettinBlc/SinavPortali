@@ -1,0 +1,38 @@
+﻿@model SinavPortali.Models.Category
+
+@{
+    ViewData["Title"] = "Kategori Güncelle";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="card shadow-sm col-md-6">
+    <div class="card-header bg-warning text-white">
+        <h5 class="mb-0"><i class="fa-solid fa-pen me-2"></i>Kategori Düzenle</h5>
+    </div>
+    <div class="card-body">
+
+        <form method="post">
+
+            <input type="hidden" name="Id" value="@Model.Id" />
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Kategori Adı</label>
+                <input type="text" name="Name" class="form-control" value="@Model.Name" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Açıklama</label>
+                <textarea name="Description" class="form-control" rows="3">@Model.Description</textarea>
+            </div>
+
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-warning text-white">
+                    <i class="fa-solid fa-check me-2"></i>Güncelle
+                </button>
+                <a href="/Admin/Categories" class="btn btn-secondary">İptal</a>
+            </div>
+
+        </form>
+
+    </div>
+</div>

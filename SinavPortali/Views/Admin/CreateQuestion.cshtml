@@ -1,0 +1,86 @@
+﻿@model SinavPortali.Models.Question
+
+@{
+    ViewData["Title"] = "Yeni Soru Ekle";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card shadow-sm">
+            <div class="card-header bg-warning text-white">
+                <h5 class="mb-0"><i class="fa-solid fa-plus me-2"></i>Yeni Soru Ekle</h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label fw-bold">Hangi Sınava Eklenecek?</label>
+                            <select name="ExamId" class="form-select" required>
+                                <option value="">-- Sınav Seçiniz --</option>
+                                @if (ViewBag.Sinavlar != null)
+                                {
+                                    foreach (var item in (List<SinavPortali.Models.Exam>)ViewBag.Sinavlar)
+                                    {
+                                        <option value="@item.Id">@item.Title</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label fw-bold">Soru Metni</label>
+                            <textarea name="QuestionText" class="form-control" rows="3" required placeholder="Soruyu buraya yazınız..."></textarea>
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="input-group">
+                                <span class="input-group-text fw-bold bg-light">A</span>
+                                <input type="text" name="OptionA" class="form-control" required placeholder="A Şıkkı" />
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="input-group">
+                                <span class="input-group-text fw-bold bg-light">B</span>
+                                <input type="text" name="OptionB" class="form-control" required placeholder="B Şıkkı" />
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="input-group">
+                                <span class="input-group-text fw-bold bg-light">C</span>
+                                <input type="text" name="OptionC" class="form-control" required placeholder="C Şıkkı" />
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="input-group">
+                                <span class="input-group-text fw-bold bg-light">D</span>
+                                <input type="text" name="OptionD" class="form-control" required placeholder="D Şıkkı" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Doğru Cevap Hangisi?</label>
+                        <select name="CorrectAnswer" class="form-select w-50" required>
+                            <option value="">Seçiniz</option>
+                            <option value="A">A Şıkkı</option>
+                            <option value="B">B Şıkkı</option>
+                            <option value="C">C Şıkkı</option>
+                            <option value="D">D Şıkkı</option>
+                        </select>
+                    </div>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-warning text-white fw-bold">Kaydet</button>
+                        <a href="/Admin/Questions" class="btn btn-secondary">İptal</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

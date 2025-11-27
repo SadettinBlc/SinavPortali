@@ -1,0 +1,56 @@
+﻿@model SinavPortali.Models.Exam
+
+@{
+    ViewData["Title"] = "Yeni Sınav";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fa-solid fa-plus me-2"></i>Yeni Sınav Oluştur</h5>
+            </div>
+            <div class="card-body">
+
+                <form method="post">
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Sınav Başlığı</label>
+                        <input type="text" name="Title" class="form-control" placeholder="Örn: Matematik Vizesi" required />
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Süre (Dakika)</label>
+                            <input type="number" name="Duration" class="form-control" value="40" required />
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Ders Seçimi</label>
+                            <select name="CategoryId" class="form-select" required>
+                                <option value="">-- Bir Ders Seçiniz --</option>
+                                @if (ViewBag.Dersler != null)
+                                {
+                                    foreach (var item in (List<SinavPortali.Models.Category>)ViewBag.Dersler)
+                                    {
+                                        <option value="@item.Id">@item.Name</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-success text-white">
+                            <i class="fa-solid fa-save me-2"></i>Kaydet
+                        </button>
+                        <a href="/Admin/Exams" class="btn btn-secondary">İptal</a>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
